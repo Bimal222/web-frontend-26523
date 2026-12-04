@@ -43,3 +43,158 @@ img {
     max-width: 100%;
     height: auto;
 }
+
+/* ==========================================================================
+   3. Header Component Styles
+   ========================================================================== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-white);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header__logo {
+    font-size: 1.5rem;
+    color: var(--color-main);
+    font-weight: bold;
+}
+
+.header__list {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.header__link {
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.header__link:hover {
+    color: var(--color-accent);
+}
+
+/* नियम ७: Current Page लिंकको स्टाइल */
+.header__link--current {
+    border-bottom: 2px solid var(--color-main);
+    color: var(--color-main);
+}
+
+/* हेडरको अन्तिम लिंक बटन जस्तो देखिने */
+.header__link--button {
+    background-color: var(--color-main);
+    color: var(--color-white);
+    border-radius: 4px;
+    padding: 8px 16px;
+}
+
+.header__link--button:hover {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+/* ==========================================================================
+   4. Main Visual Styles (2 Columns, Wrap on narrow screens)
+   ========================================================================== */
+.main-visual {
+    padding: 60px 20px;
+}
+
+.main-visual__inner {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+    /* नियम ९: सानो स्क्रिनमा तल-माथि हुने */
+}
+
+.main-visual__content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.main-visual__title {
+    font-size: 2.5rem;
+    color: var(--color-main);
+    margin-bottom: 20px;
+}
+
+.main-visual__image-box {
+    flex: 1;
+    min-width: 300px;
+    height: 350px;
+    background-color: var(--color-accent);
+    /* तस्बिर नभएकाले रङ्गीन बक्स */
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   5. Features Styles (3 Columns, Absolute Badge)
+   ========================================================================== */
+.features {
+    padding: 60px 20px;
+    background-color: var(--color-white);
+}
+
+.features__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features__title {
+    text-align: center;
+    color: var(--color-main);
+    margin-bottom: 40px;
+}
+
+.features__grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    /* उत्तरदायी लेआउट */
+}
+
+.features__card {
+    flex: 1;
+    min-width: 280px;
+    padding: 30px;
+    background-color: var(--color-background);
+    border-radius: 8px;
+    position: relative;
+    /* ब्याजको लागि रिलेटिभ */
+}
+
+.features__card--popular {
+    border: 2px solid var(--color-accent);
+}
+
+.features__badge {
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.features__card-title {
+    margin-bottom: 15px;
+    color: var(--color-main);
+}

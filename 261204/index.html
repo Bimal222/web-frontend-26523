@@ -33,7 +33,50 @@
     </header>
 
     <main>
-        <!-- यहाँ भित्र मुख्य सामग्रीहरू आउनेछन् -->
+        <!-- ==========================================================================
+         Main Visual Section (२ कोलम र रङ्गीन बक्स - नियम अनुसार)
+         ========================================================================== -->
+        <section class="main-visual">
+            <div class="main-visual__inner">
+                <div class="main-visual__content">
+                    <h2 class="main-visual__title">国産小麦と自家製酵母को स्वाद</h2>
+                    <p class="main-visual__text">ひだまりパンへようこそ। हाम्रो पसलमा सधैं ताजा र स्वादिष्ट पाङ्ग्राहरू उपलब्ध छन्।
+                    </p>
+                </div>
+                <!-- तस्बिर प्रयोग गर्न नमिल्ने हुनाले CSS बाट बक्स बनाइनेछ -->
+                <div class="main-visual__image-box"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+         Features Section (३ वटा कोलम कार्डहरू र Absolute Badge)
+         ========================================================================== -->
+        <section class="features">
+            <div class="features__inner">
+                <h2 class="features__title">पसलका विशेषताहरू</h2>
+                <div class="features__grid">
+
+                    <div class="features__card features__card--popular">
+                        <!-- नियम: एउटा कार्डमा Popular Badge अनिवार्य हुनुपर्छ -->
+                        <span class="features__badge">人気</span>
+                        <h3 class="features__card-title">人気on"クロワッサン"</h3>
+                        <p class="features__card-text">हाम्रो सबैभन्दा लोकप्रिय क्रोएस्यान्ट, एकदमै क्रिस्पी र मिठो
+                            स्वादमा।</p>
+                    </div>
+
+                    <div class="features__card">
+                        <h3 class="features__card-title">国産小麦100%</h3>
+                        <p class="features__card-text">हामी १००% स्थानीय गहुँको पिठो मात्र प्रयोग गर्दछौँ।</p>
+                    </div>
+
+                    <div class="features__card">
+                        <h3 class="features__card-title">毎朝焼き立て</h3>
+                        <p class="features__card-text">हरेक बिहान ताजा बेक गरिएका सामानहरू मात्र पस्कन्छौँ।</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
     </main>
 
 </body>
