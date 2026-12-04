@@ -31,7 +31,106 @@
             </nav>
         </div>
     </header>
+    <!-- ==========================================================================
+         6. Customer Voices Section (फोटो ७: Voices 3, 3 exact text)
+         ========================================================================== -->
+    <section class="voices">
+        <div class="voices__inner">
+            <h2 class="voices__title">お客様の声</h2>
+            <div class="voices__grid">
+                <div class="voices__card">
+                    <p class="voices__text">毎朝の食卓に欠かせないパンです。子どもたちも大好きで、いつもあっという間に食べてしまいます。</p>
+                </div>
+                <div class="voices__card">
+                    <p class="voices__text">クロワッサンがサクサクで本当に美味しいです！お店の雰囲気も温かくて癒されます。</p>
+                </div>
+                <div class="voices__card">
+                    <p class="voices__text">国産小麦100%なので安心して食べられます。新作のパンが出るのをいつも楽しみにしています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ==========================================================================
+         7. News & FAQ Section (फोटो ६ र ८: Side by Side, News 3 with <time>, FAQ 3 with <details>)
+         ========================================================================== -->
+    <div class="info-block">
+        <div class="info-block__inner">
+
+            <!-- News Section -->
+            <section id="news" class="info-block__news">
+                <h2 class="info-block__title">お知らせ</h2>
+                <ul class="info-block__news-list">
+                    <li class="info-block__news-item">
+                        <time datetime="2026-12-01" class="info-block__date">2026.12.01</time>
+                        <span class="info-block__news-text">年末年始の営業スケジュールについて</span>
+                    </li>
+                    <li class="info-block__news-item">
+                        <time datetime="2026-11-15" class="info-block__date">2026.11.15</time>
+                        <span class="info-block__news-text">パン教室の料金has"マンスリー（月4回）"になりました。</span>
+                    </li>
+                    <li class="info-block__news-item">
+                        <time datetime="2026-11-01" class="info-block__date">2026.11.01</time>
+                        <span class="info-block__news-text">冬限定の新作パンが新登場！</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="info-block__faq">
+                <h2 class="info-block__title">よくある質問</h2>
+
+                <details class="info-block__details">
+                    <summary class="info-block__summary">駐車場はありますか？</summary>
+                    <p class="info-block__answer">はい、店舗の裏に3台分の専用駐車場がございます。</p>
+                </details>
+
+                <details class="info-block__details">
+                    <summary class="info-block__summary">パンの予約は可能ですか？</summary>
+                    <p class="info-block__answer">お電話または店頭にて、前日までにご予約を承っております。</p>
+                </details>
+
+                <details class="info-block__details">
+                    <summary class="info-block__summary">イートインスペースはありますか？</summary>
+                    <p class="info-block__answer">はい、4席ほどの小さなカフェスペースをご用意しております。</p>
+                </details>
+
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         8. Contact Form Section (फोटो ७: email, dropdown (3), message, send, labels match ids)
+         ========================================================================== -->
+    <section id="contact" class="contact">
+        <div class="contact__inner">
+            <h2 class="contact__title">お問い合わせ</h2>
+            <form class="contact__form" action="#" method="post">
+
+                <div class="contact__field">
+                    <label for="email" class="contact__label">メールアドレス</label>
+                    <input type="email" id="email" class="contact__input" required>
+                </div>
+
+                <div class="contact__field">
+                    <label for="subject" class="contact__label">お問い合わせ項目</label>
+                    <select id="subject" class="contact__select">
+                        <option value="general">商品に関するお問い合わせ</option>
+                        <option value="lesson">パン教室について</option>
+                        <option value="other">その他</option>
+                    </select>
+                </div>
+
+                <div class="contact__field">
+                    <label for="message" class="contact__label">メッセージ</label>
+                    <textarea id="message" class="contact__textarea" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="contact__button">送信する</button>
+            </form>
+        </div>
+    </section>
     <main>
         <!-- ==========================================================================
          Main Visual Section (२ कोलम र रङ्गीन बक्स - नियम अनुसार)
@@ -78,7 +177,16 @@
             </div>
         </section>
     </main>
-
+    <!-- ==========================================================================
+       Footer Component (BEM Format)
+       ========================================================================== -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <p class="footer__address">東京都渋谷区神南1-2-3</p>
+            <p class="footer__station">渋谷駅より徒歩5分</p>
+            <small class="footer__copyright">&copy; 2026 ひだまりパン</small>
+        </div>
+    </footer>
 </body>
 
 </html>
