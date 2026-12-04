@@ -376,3 +376,127 @@ img {
     font-size: 0.9rem;
     opacity: 0.8;
 }
+
+/* ==========================================================================
+   10. About Page Styles (Intro, Table, Staff)
+   ========================================================================== */
+.about-intro {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.about-intro__inner {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-intro__title {
+    color: var(--color-main);
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+/* Table Section Styles */
+.prices {
+    padding: 40px 20px;
+    background-color: var(--color-white);
+}
+
+.prices__inner {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.prices__title {
+    color: var(--color-main);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.prices__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.prices__row {
+    border-bottom: 1px solid var(--color-background);
+}
+
+.prices__head {
+    text-align: left;
+    padding: 15px;
+    color: var(--color-black);
+}
+
+/* नियम ८: मूल्यहरू दायाँ एलाइन गरिएको */
+.prices__data {
+    text-align: right;
+    padding: 15px;
+    font-weight: bold;
+    color: var(--color-main);
+}
+
+/* Staff Section Styles (2 Columns, Circle Image Placeholder) */
+.staff {
+    padding: 60px 20px;
+}
+
+.staff__inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.staff__title {
+    color: var(--color-main);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.staff__grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    /* रेस्पोन्सिभ लेआउट */
+}
+
+.staff__card {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    min-width: 350px;
+    background-color: var(--color-white);
+    padding: 20px;
+    border-radius: 6px;
+    align-items: center;
+}
+
+/* नियम ८: स्टाफको लागि गोलो घेरा (Circle) बक्स */
+.staff__image-circle {
+    width: 90px;
+    height: 90px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    /* पर्फेक्ट गोलो बनाउन */
+    flex-shrink: 0;
+}
+
+.staff__info {
+    flex: 1;
+}
+
+.staff__name {
+    color: var(--color-main);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.staff__role {
+    font-size: 0.85rem;
+    color: var(--color-gray);
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.staff__text {
+    font-size: 0.9rem;
+}
