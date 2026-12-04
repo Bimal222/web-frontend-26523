@@ -198,3 +198,181 @@ img {
     margin-bottom: 15px;
     color: var(--color-main);
 }
+
+/* ==========================================================================
+   6. Customer Voices Styles (3 Columns)
+   ========================================================================== */
+.voices {
+    padding: 60px 20px;
+}
+
+.voices__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.voices__title {
+    text-align: center;
+    color: var(--color-main);
+    margin-bottom: 40px;
+}
+
+.voices__grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.voices__card {
+    flex: 1;
+    min-width: 280px;
+    background-color: var(--color-white);
+    padding: 25px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* ==========================================================================
+   7. Info Block Styles (News & FAQ Side by Side - फोटो ८)
+   ========================================================================== */
+.info-block {
+    padding: 60px 20px;
+    background-color: var(--color-white);
+}
+
+.info-block__inner {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 50px;
+    flex-wrap: wrap;
+    /* नियम ९: सानो स्क्रिनमा तल-माथि हुने */
+}
+
+.info-block__news {
+    flex: 1;
+    min-width: 300px;
+}
+
+.info-block__faq {
+    flex: 1;
+    min-width: 300px;
+}
+
+.info-block__title {
+    color: var(--color-main);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-background);
+    padding-bottom: 10px;
+}
+
+.info-block__news-item {
+    display: flex;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.info-block__date {
+    color: var(--color-gray);
+    font-weight: bold;
+}
+
+.info-block__details {
+    background-color: var(--color-background);
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+.info-block__summary {
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--color-main);
+}
+
+.info-block__answer {
+    padding: 0 15px 15px 15px;
+    color: var(--color-black);
+}
+
+/* ==========================================================================
+   8. Contact Form Styles
+   ========================================================================== */
+.contact {
+    padding: 60px 20px;
+}
+
+.contact__inner {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact__title {
+    text-align: center;
+    color: var(--color-main);
+    margin-bottom: 40px;
+}
+
+.contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.contact__label {
+    font-weight: bold;
+    color: var(--color-main);
+}
+
+.contact__input,
+.contact__select,
+.contact__textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: var(--color-white);
+    font-size: 1rem;
+}
+
+.contact__button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--color-main);
+    color: var(--color-white);
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.contact__button:hover {
+    background-color: var(--color-accent);
+}
+
+/* ==========================================================================
+   9. Footer Styles
+   ========================================================================== */
+.footer {
+    background-color: var(--color-main);
+    color: var(--color-white);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer__station {
+    margin-top: 5px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
