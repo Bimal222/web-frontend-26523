@@ -1,58 +1,42 @@
-/* ==========================================================================
-   1. CSS Variables (:root) - नियम ४ अनुसार
-   ========================================================================== */
+/* 🔐 指定のCSS変数設定 */
 :root {
-    --color-main: #8b5a2b;
-    --color-accent: #f2b544;
-    --color-background: #fff8ef;
-    --color-white: #ffffff;
-    --color-black: #333333;
-    --color-gray: #757575;
+    --main: #8b5a2b;
+    --accent: #f2b544;
+    --bg: #fff8ef;
+    --white: #ffffff;
+    --black: #333333;
+    --gray: #cccccc;
+    --light-gray: #f9f9f9;
 }
 
-/* ==========================================================================
-   2. Base Reset (No style attributes or <br> allowed)
-   ========================================================================== */
-*,
-*::before,
-*::after {
+/* 全体設定 */
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body {
-    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-    background-color: var(--color-background);
-    color: var(--color-black);
-    line-height: 1.6;
+/* 技術メモ：スクロール位置調整用の指定 */
+html {
     scroll-padding-top: 80px;
-    /* नियम ८: Sticky Header को लागि padding */
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+body {
+    font-family: sans-serif;
+    background-color: var(--bg);
+    color: var(--black);
+    line-height: 1.6;
 }
 
-ul {
-    list-style: none;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-/* ==========================================================================
-   3. Header Component Styles
-   ========================================================================== */
+/* ヘッダー */
 .header {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     z-index: 100;
-    background-color: var(--color-white);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .header__inner {
@@ -61,442 +45,462 @@ img {
     align-items: center;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 15px 20px;
 }
 
 .header__logo {
-    font-size: 1.5rem;
-    color: var(--color-main);
+    font-size: 24px;
+    color: var(--main);
+}
+
+.header__nav-list {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 20px;
+}
+
+.header__nav-link {
+    text-decoration: none;
+    color: var(--black);
     font-weight: bold;
 }
 
-.header__list {
-    display: flex;
-    gap: 20px;
-    align-items: center;
+.header__nav-link--current {
+    color: var(--main);
+    border-bottom: 2px solid var(--main);
 }
 
-.header__link {
-    font-weight: 500;
-    padding: 5px 10px;
-    transition: color 0.3s;
-}
-
-.header__link:hover {
-    color: var(--color-accent);
-}
-
-/* नियम ७: Current Page लिंकको स्टाइल */
-.header__link--current {
-    border-bottom: 2px solid var(--color-main);
-    color: var(--color-main);
-}
-
-/* हेडरको अन्तिम लिंक बटन जस्तो देखिने */
-.header__link--button {
-    background-color: var(--color-main);
-    color: var(--color-white);
-    border-radius: 4px;
+.header__nav-btn {
+    text-decoration: none;
+    background-color: var(--main);
+    color: var(--white);
     padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
 }
 
-.header__link--button:hover {
-    background-color: var(--color-accent);
-    color: var(--color-white);
+/* メインコンテンツレイアウト */
+.main-content {
+    max-width: 1200px;
+    margin: 80px auto 0 auto;
+    padding: 20px;
 }
 
-/* ==========================================================================
-   4. Main Visual Styles (2 Columns, Wrap on narrow screens)
-   ========================================================================== */
+/* メインビジュアル */
 .main-visual {
-    padding: 60px 20px;
+    background-color: #f0e6df;
+    padding: 40px;
+    border-radius: 8px;
+    margin-bottom: 40px;
 }
 
 .main-visual__inner {
     display: flex;
-    max-width: 1200px;
-    margin: 0 auto;
-    gap: 40px;
+    justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    /* नियम ९: सानो स्क्रिनमा तल-माथि हुने */
+    gap: 20px;
 }
 
-.main-visual__content {
+.main-visual__lead {
     flex: 1;
-    min-width: 300px;
+    min-width: 280px;
 }
 
 .main-visual__title {
-    font-size: 2.5rem;
-    color: var(--color-main);
+    font-size: 32px;
+    color: var(--main);
+    margin-bottom: 15px;
+}
+
+.main-visual__text {
     margin-bottom: 20px;
 }
 
-.main-visual__image-box {
-    flex: 1;
-    min-width: 300px;
-    height: 350px;
-    background-color: var(--color-accent);
-    /* तस्बिर नभएकाले रङ्गीन बक्स */
-    border-radius: 8px;
-}
-
-/* ==========================================================================
-   5. Features Styles (3 Columns, Absolute Badge)
-   ========================================================================== */
-.features {
-    padding: 60px 20px;
-    background-color: var(--color-white);
-}
-
-.features__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.features__title {
-    text-align: center;
-    color: var(--color-main);
-    margin-bottom: 40px;
-}
-
-.features__grid {
-    display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-    /* उत्तरदायी लेआउट */
-}
-
-.features__card {
-    flex: 1;
-    min-width: 280px;
-    padding: 30px;
-    background-color: var(--color-background);
-    border-radius: 8px;
-    position: relative;
-    /* ब्याजको लागि रिलेटिभ */
-}
-
-.features__card--popular {
-    border: 2px solid var(--color-accent);
-}
-
-.features__badge {
-    position: absolute;
-    top: -15px;
-    left: 20px;
-    background-color: var(--color-accent);
-    color: var(--color-white);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
+.main-visual__btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--accent);
+    color: var(--black);
+    padding: 12px 24px;
+    border-radius: 4px;
     font-weight: bold;
 }
 
-.features__card-title {
-    margin-bottom: 15px;
-    color: var(--color-main);
+.main-visual__image-box {
+    width: 300px;
+    height: 200px;
+    background-color: var(--main);
+    border-radius: 4px;
 }
 
-/* ==========================================================================
-   6. Customer Voices Styles (3 Columns)
-   ========================================================================== */
-.voices {
-    padding: 60px 20px;
-}
-
-.voices__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.voices__title {
-    text-align: center;
-    color: var(--color-main);
+/* 人気のパン */
+.popular {
     margin-bottom: 40px;
 }
 
-.voices__grid {
+.popular__title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--main);
+}
+
+.popular__list {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
 }
 
-.voices__card {
+.popular__card {
+    position: relative;
     flex: 1;
-    min-width: 280px;
-    background-color: var(--color-white);
-    padding: 25px;
-    border-radius: 6px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    min-width: 250px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-/* ==========================================================================
-   7. Info Block Styles (News & FAQ Side by Side - फोटो ८)
-   ========================================================================== */
-.info-block {
-    padding: 60px 20px;
-    background-color: var(--color-white);
+.popular__card--accent-border {
+    border: 2px solid var(--accent);
 }
 
-.info-block__inner {
-    display: flex;
-    max-width: 1200px;
-    margin: 0 auto;
-    gap: 50px;
-    flex-wrap: wrap;
-    /* नियम ९: सानो स्क्रिनमा तल-माथि हुने */
-}
-
-.info-block__news {
-    flex: 1;
-    min-width: 300px;
-}
-
-.info-block__faq {
-    flex: 1;
-    min-width: 300px;
-}
-
-.info-block__title {
-    color: var(--color-main);
-    margin-bottom: 25px;
-    border-bottom: 2px solid var(--color-background);
-    padding-bottom: 10px;
-}
-
-.info-block__news-item {
-    display: flex;
-    gap: 15px;
-    padding: 12px 0;
-    border-bottom: 1px dashed #e0e0e0;
-}
-
-.info-block__date {
-    color: var(--color-gray);
+.popular__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--accent);
+    color: var(--black);
+    padding: 4px 8px;
+    font-size: 12px;
     font-weight: bold;
+    border-radius: 4px;
 }
 
-.info-block__details {
-    background-color: var(--color-background);
+.popular__image-placeholder {
+    width: 100%;
+    height: 150px;
+    background-color: var(--gray);
     margin-bottom: 15px;
     border-radius: 4px;
 }
 
-.info-block__summary {
-    padding: 15px;
+.popular__card-title {
+    margin-bottom: 10px;
+}
+
+.popular__card-price {
     font-weight: bold;
-    cursor: pointer;
-    color: var(--color-main);
+    color: var(--main);
+    margin-top: 10px;
 }
 
-.info-block__answer {
-    padding: 0 15px 15px 15px;
-    color: var(--color-black);
-}
-
-/* ==========================================================================
-   8. Contact Form Styles
-   ========================================================================== */
-.contact {
-    padding: 60px 20px;
-}
-
-.contact__inner {
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.contact__title {
-    text-align: center;
-    color: var(--color-main);
+/* お客様の声 */
+.reviews {
     margin-bottom: 40px;
 }
 
-.contact__field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.reviews__title {
+    text-align: center;
     margin-bottom: 20px;
+    color: var(--main);
 }
 
-.contact__label {
+.reviews__list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.reviews__card {
+    flex: 1;
+    min-width: 250px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.reviews__text {
+    margin-bottom: 10px;
+}
+
+.reviews__author {
+    text-align: right;
+    color: var(--main);
     font-weight: bold;
-    color: var(--color-main);
+    font-size: 14px;
 }
 
-.contact__input,
-.contact__select,
-.contact__textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    background-color: var(--color-white);
-    font-size: 1rem;
+/* 2列用レイアウト */
+.grid-layout {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
 }
 
-.contact__button {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    background-color: var(--color-main);
-    color: var(--color-white);
-    border: none;
+.news,
+.faq {
+    flex: 1;
+    min-width: 300px;
+}
+
+.news__title,
+.faq__title {
+    margin-bottom: 20px;
+    color: var(--main);
+}
+
+.news__list {
+    list-style: none;
+    background-color: var(--white);
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.news__item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    gap: 20px;
+}
+
+.news__date {
+    color: var(--main);
+    font-weight: bold;
+    min-width: 90px;
+}
+
+/* よくある質問 */
+.faq__item {
+    background-color: var(--white);
+    margin-bottom: 10px;
     border-radius: 4px;
-    font-size: 1.1rem;
+    padding: 15px;
+}
+
+.faq__question {
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.3s;
 }
 
-.contact__button:hover {
-    background-color: var(--color-accent);
+.faq__answer {
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid var(--light-gray);
 }
 
-/* ==========================================================================
-   9. Footer Styles
-   ========================================================================== */
-.footer {
-    background-color: var(--color-main);
-    color: var(--color-white);
+/* フォーム */
+.reservation {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+.reservation__title {
     text-align: center;
-    padding: 40px 20px;
+    margin-bottom: 25px;
+    color: var(--main);
 }
 
-.footer__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.footer__station {
-    margin-top: 5px;
-    margin-bottom: 20px;
-    font-size: 0.9rem;
-    opacity: 0.8;
-}
-
-/* ==========================================================================
-   10. About Page Styles (Intro, Table, Staff)
-   ========================================================================== */
-.about-intro {
-    padding: 60px 20px;
-    text-align: center;
-}
-
-.about-intro__inner {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.about-intro__title {
-    color: var(--color-main);
-    margin-bottom: 20px;
-    font-size: 2rem;
-}
-
-/* Table Section Styles */
-.prices {
-    padding: 40px 20px;
-    background-color: var(--color-white);
-}
-
-.prices__inner {
+.reservation__form {
     max-width: 600px;
     margin: 0 auto;
 }
 
-.prices__title {
-    color: var(--color-main);
-    margin-bottom: 25px;
-    text-align: center;
+.reservation__group {
+    margin-bottom: 20px;
 }
 
-.prices__table {
+.reservation__label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.reservation__input,
+.reservation__select,
+.reservation__textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+}
+
+.reservation__textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.reservation__submit-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: var(--main);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- お店についてページ (About Page) --- */
+.about-intro {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+.about-intro__title {
+    color: var(--main);
+    margin-bottom: 15px;
+}
+
+/* 料金表 */
+.pricing {
+    margin-bottom: 40px;
+}
+
+.pricing__title {
+    color: var(--main);
+    margin-bottom: 20px;
+}
+
+.pricing__table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.prices__row {
-    border-bottom: 1px solid var(--color-background);
+.pricing__row {
+    border-bottom: 1px solid var(--main);
 }
 
-.prices__head {
+.pricing__cell {
+    padding: 15px 10px;
+}
+
+.pricing__cell--left {
     text-align: left;
-    padding: 15px;
-    color: var(--color-black);
 }
 
-/* नियम ८: मूल्यहरू दायाँ एलाइन गरिएको */
-.prices__data {
+.pricing__cell--right {
     text-align: right;
-    padding: 15px;
     font-weight: bold;
-    color: var(--color-main);
 }
 
-/* Staff Section Styles (2 Columns, Circle Image Placeholder) */
+/* スタッフ */
 .staff {
-    padding: 60px 20px;
-}
-
-.staff__inner {
-    max-width: 900px;
-    margin: 0 auto;
+    margin-bottom: 40px;
 }
 
 .staff__title {
-    color: var(--color-main);
-    margin-bottom: 40px;
-    text-align: center;
+    color: var(--main);
+    margin-bottom: 20px;
 }
 
-.staff__grid {
+.staff__list {
     display: flex;
-    gap: 30px;
+    gap: 20px;
     flex-wrap: wrap;
-    /* रेस्पोन्सिभ लेआउट */
 }
 
 .staff__card {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
     display: flex;
     gap: 20px;
-    flex: 1;
-    min-width: 350px;
-    background-color: var(--color-white);
-    padding: 20px;
-    border-radius: 6px;
     align-items: center;
 }
 
-/* नियम ८: स्टाफको लागि गोलो घेरा (Circle) बक्स */
-.staff__image-circle {
-    width: 90px;
-    height: 90px;
-    background-color: var(--color-accent);
+.staff__avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    background-color: var(--main);
     border-radius: 50%;
-    /* पर्फेक्ट गोलो बनाउन */
     flex-shrink: 0;
 }
 
-.staff__info {
-    flex: 1;
-}
-
 .staff__name {
-    color: var(--color-main);
-    font-size: 1.1rem;
-    margin-bottom: 4px;
+    font-size: 18px;
+    margin-bottom: 2px;
 }
 
 .staff__role {
-    font-size: 0.85rem;
-    color: var(--color-gray);
+    font-size: 14px;
+    color: var(--main);
+    font-weight: bold;
     margin-bottom: 8px;
+}
+
+/* アクセス */
+.access {
+    margin-bottom: 40px;
+}
+
+.access__title {
+    color: var(--main);
+    margin-bottom: 20px;
+}
+
+.access__table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    border-radius: 8px;
+}
+
+.access__row {
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.access__header {
+    text-align: left;
+    padding: 15px 20px;
+    background-color: #f2e2d5;
+    width: 25%;
+    color: var(--main);
+}
+
+.access__data {
+    padding: 15px 20px;
+}
+
+/* フッター */
+.footer {
+    background-color: var(--main);
+    color: var(--white);
+    padding: 40px 20px 20px 20px;
+    text-align: center;
+}
+
+.footer__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.footer__name {
+    font-size: 20px;
     font-weight: bold;
 }
 
-.staff__text {
-    font-size: 0.9rem;
+.footer__copyright {
+    font-size: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 15px;
+}
+
+/* レスポンシブ用設定 */
+@media (max-width: 600px) {
+    .access__header {
+        width: 35%;
+    }
 }
