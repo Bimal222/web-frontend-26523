@@ -1,4 +1,4 @@
-/* 🔐 指定のCSS変数設定 */
+/* Custom Variable definitions */
 :root {
     --main: #8b5a2b;
     --accent: #f2b544;
@@ -9,16 +9,16 @@
     --light-gray: #f9f9f9;
 }
 
-/* 全体設定 */
+/* Global Reset settings */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* 技術メモ：スクロール位置調整用の指定 */
 html {
     scroll-padding-top: 80px;
+    /* From technical specs rules */
 }
 
 body {
@@ -28,7 +28,7 @@ body {
     line-height: 1.6;
 }
 
-/* ヘッダー */
+/* Header Navbar alignment (Left logo, right links) */
 .header {
     position: fixed;
     top: 0;
@@ -50,6 +50,7 @@ body {
 
 .header__logo {
     font-size: 24px;
+    font-weight: bold;
     color: var(--main);
 }
 
@@ -64,38 +65,41 @@ body {
     text-decoration: none;
     color: var(--black);
     font-weight: bold;
+    padding-bottom: 4px;
 }
 
 .header__nav-link--current {
     color: var(--main);
     border-bottom: 2px solid var(--main);
+    /* Current link indicator */
 }
 
 .header__nav-btn {
     text-decoration: none;
     background-color: var(--main);
     color: var(--white);
-    padding: 8px 16px;
-    border-radius: 4px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    /* Rounded pill button container */
     font-weight: bold;
 }
 
-/* メインコンテンツレイアウト */
+/* Layout Page alignment block spacing */
 .main-content {
     max-width: 1200px;
-    margin: 80px auto 0 auto;
+    margin: 90px auto 0 auto;
     padding: 20px;
 }
 
-/* メインビジュアル */
-.main-visual {
+/* Hero component: Left text details, right visual element placeholder block */
+.hero {
     background-color: #f0e6df;
     padding: 40px;
     border-radius: 8px;
     margin-bottom: 40px;
 }
 
-.main-visual__inner {
+.hero__inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -103,22 +107,22 @@ body {
     gap: 20px;
 }
 
-.main-visual__lead {
+.hero__lead {
     flex: 1;
     min-width: 280px;
 }
 
-.main-visual__title {
+.hero__title {
     font-size: 32px;
     color: var(--main);
     margin-bottom: 15px;
 }
 
-.main-visual__text {
+.hero__text {
     margin-bottom: 20px;
 }
 
-.main-visual__btn {
+.hero__btn {
     display: inline-block;
     text-decoration: none;
     background-color: var(--accent);
@@ -128,21 +132,22 @@ body {
     font-weight: bold;
 }
 
-.main-visual__image-box {
-    width: 300px;
-    height: 200px;
+.hero__image-box {
+    width: 320px;
+    height: 220px;
     background-color: var(--main);
+    /* Solid framework box color block */
     border-radius: 4px;
 }
 
-/* 人気のパン */
+/* 3-column structures popular items card grid system */
 .popular {
     margin-bottom: 40px;
 }
 
 .popular__title {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     color: var(--main);
 }
 
@@ -155,7 +160,7 @@ body {
 .popular__card {
     position: relative;
     flex: 1;
-    min-width: 250px;
+    min-width: 260px;
     background-color: var(--white);
     padding: 20px;
     border-radius: 8px;
@@ -168,20 +173,23 @@ body {
 
 .popular__badge {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: 0;
+    left: 0;
+    /* Strict overlay on the border line corner */
     background-color: var(--accent);
     color: var(--black);
-    padding: 4px 8px;
+    padding: 4px 10px;
     font-size: 12px;
     font-weight: bold;
-    border-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-top-left-radius: 6px;
 }
 
 .popular__image-placeholder {
     width: 100%;
-    height: 150px;
+    height: 160px;
     background-color: var(--gray);
+    margin-top: 10px;
     margin-bottom: 15px;
     border-radius: 4px;
 }
@@ -196,14 +204,14 @@ body {
     margin-top: 10px;
 }
 
-/* お客様の声 */
+/* Reviews: Author tags aligned to the right bottom layout edge */
 .reviews {
     margin-bottom: 40px;
 }
 
 .reviews__title {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     color: var(--main);
 }
 
@@ -215,25 +223,29 @@ body {
 
 .reviews__card {
     flex: 1;
-    min-width: 250px;
+    min-width: 260px;
     background-color: var(--white);
     padding: 20px;
     border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--gray);
 }
 
 .reviews__text {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 .reviews__author {
     text-align: right;
     color: var(--main);
-    font-weight: bold;
     font-size: 14px;
+    font-weight: bold;
 }
 
-/* 2列用レイアウト */
-.grid-layout {
+/* Twin Grid block (News & FAQ 2 column setup mapping) */
+.twin-grid {
     display: flex;
     gap: 30px;
     flex-wrap: wrap;
@@ -243,7 +255,7 @@ body {
 .news,
 .faq {
     flex: 1;
-    min-width: 300px;
+    min-width: 320px;
 }
 
 .news__title,
@@ -263,16 +275,16 @@ body {
     padding: 15px 0;
     border-bottom: 1px solid var(--light-gray);
     display: flex;
-    gap: 20px;
+    gap: 15px;
 }
 
 .news__date {
     color: var(--main);
     font-weight: bold;
-    min-width: 90px;
+    min-width: 95px;
 }
 
-/* よくある質問 */
+/* FAQ dropdown specification components configuration */
 .faq__item {
     background-color: var(--white);
     margin-bottom: 10px;
@@ -291,50 +303,51 @@ body {
     border-top: 1px solid var(--light-gray);
 }
 
-/* フォーム */
-.reservation {
+/* User Messaging Form Components */
+.contact-form {
     background-color: var(--white);
     padding: 40px;
     border-radius: 8px;
     margin-bottom: 40px;
 }
 
-.reservation__title {
+.contact-form__title {
     text-align: center;
     margin-bottom: 25px;
     color: var(--main);
 }
 
-.reservation__form {
+.contact-form__form {
     max-width: 600px;
     margin: 0 auto;
 }
 
-.reservation__group {
+.contact-form__group {
     margin-bottom: 20px;
 }
 
-.reservation__label {
+.contact-form__label {
     display: block;
     font-weight: bold;
     margin-bottom: 8px;
 }
 
-.reservation__input,
-.reservation__select,
-.reservation__textarea {
+.contact-form__input,
+.contact-form__select,
+.contact-form__textarea {
     width: 100%;
     padding: 10px;
     border: 1px solid var(--gray);
     border-radius: 4px;
+    background-color: var(--bg);
 }
 
-.reservation__textarea {
+.contact-form__textarea {
     height: 120px;
     resize: vertical;
 }
 
-.reservation__submit-btn {
+.contact-form__submit-btn {
     display: block;
     width: 100%;
     padding: 12px;
@@ -347,20 +360,20 @@ body {
     cursor: pointer;
 }
 
-/* --- お店についてページ (About Page) --- */
-.about-intro {
+/* --- About Page Component Wireframe Layout Rules --- */
+.about-section {
     background-color: var(--white);
     padding: 30px;
     border-radius: 8px;
     margin-bottom: 40px;
 }
 
-.about-intro__title {
+.about-section__title {
     color: var(--main);
     margin-bottom: 15px;
 }
 
-/* 料金表 */
+/* Pricing Grid layout matrix */
 .pricing {
     margin-bottom: 40px;
 }
@@ -392,7 +405,7 @@ body {
     font-weight: bold;
 }
 
-/* スタッフ */
+/* Staff Layout mapping setup: 2 Columns configuration layout */
 .staff {
     margin-bottom: 40px;
 }
@@ -410,7 +423,7 @@ body {
 
 .staff__card {
     flex: 1;
-    min-width: 300px;
+    min-width: 320px;
     background-color: var(--white);
     padding: 20px;
     border-radius: 8px;
@@ -419,10 +432,11 @@ body {
     align-items: center;
 }
 
-.staff__avatar-placeholder {
-    width: 80px;
-    height: 80px;
+.staff__circle-avatar {
+    width: 75px;
+    height: 75px;
     background-color: var(--main);
+    /* Circle shape color placeholder */
     border-radius: 50%;
     flex-shrink: 0;
 }
@@ -436,10 +450,10 @@ body {
     font-size: 14px;
     color: var(--main);
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
 }
 
-/* アクセス */
+/* Access Matrix Map details block specification */
 .access {
     margin-bottom: 40px;
 }
@@ -460,7 +474,7 @@ body {
     border-bottom: 1px solid var(--light-gray);
 }
 
-.access__header {
+.access__th {
     text-align: left;
     padding: 15px 20px;
     background-color: #f2e2d5;
@@ -468,39 +482,70 @@ body {
     color: var(--main);
 }
 
-.access__data {
+.access__td {
     padding: 15px 20px;
 }
 
-/* フッター */
+/* Footer Section component configuration (3 blocks grid row layout setup) */
 .footer {
     background-color: var(--main);
     color: var(--white);
     padding: 40px 20px 20px 20px;
-    text-align: center;
 }
 
-.footer__content {
+.footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 25px;
 }
 
-.footer__name {
-    font-size: 20px;
+.footer__block {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer__brand {
+    font-size: 22px;
     font-weight: bold;
 }
 
-.footer__copyright {
-    font-size: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 15px;
+.footer__text {
+    margin-bottom: 5px;
+    font-size: 14px;
 }
 
-/* レスポンシブ用設定 */
-@media (max-width: 600px) {
-    .access__header {
+.footer__links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer__link {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer__bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 15px;
+    font-size: 12px;
+}
+
+/* Responsive adjustment setup configuration block for screen width maps */
+@media (max-width: 768px) {
+    .footer__inner {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .access__th {
         width: 35%;
     }
 }

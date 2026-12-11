@@ -13,7 +13,7 @@
     <!-- ヘッダー -->
     <header class="header">
         <div class="header__inner">
-            <h1 class="header__logo">ひだまりパン</h1>
+            <div class="header__logo">ひだまりパン</div>
             <nav class="header__nav">
                 <ul class="header__nav-list">
                     <li class="header__nav-item"><a href="index.html"
@@ -26,19 +26,19 @@
     </header>
 
     <main class="main-content">
-        <!-- メインビジュアル -->
-        <section class="main-visual">
-            <div class="main-visual__inner">
-                <div class="main-visual__lead">
-                    <h2 class="main-visual__title">焼きたての、いい匂いを。</h2>
-                    <p class="main-visual__text">毎朝6時から焼いています。駅から歩いて2分の、小さなパン屋です。</p>
-                    <a href="index.html#contact" class="main-visual__btn">予約する</a>
+        <!-- メインビジュアル (2列: 左に文字、右に色の四角) -->
+        <section class="hero">
+            <div class="hero__inner">
+                <div class="hero__lead">
+                    <h2 class="hero__title">焼きたての、いい匂いを。</h2>
+                    <p class="hero__text">毎朝6時から焼いています。駅から歩いて2分の、小さなパン屋です。</p>
+                    <a href="index.html#contact" class="hero__btn">予約する</a>
                 </div>
-                <div class="main-visual__image-box"></div>
+                <div class="hero__image-box"></div>
             </div>
         </section>
 
-        <!-- 人気のパン -->
+        <!-- 人気のパン (3列カード型レイアウト) -->
         <section class="popular">
             <h2 class="popular__title">人気のパン</h2>
             <div class="popular__list">
@@ -64,7 +64,7 @@
             </div>
         </section>
 
-        <!-- お客様の声 -->
+        <!-- お客様の声 (3列/だれの声かは右下表示) -->
         <section class="reviews">
             <h2 class="reviews__title">お客様の声</h2>
             <div class="reviews__list">
@@ -83,8 +83,9 @@
             </div>
         </section>
 
-        <!-- お知らせ & よくある質問 (横並び2列) -->
-        <div class="grid-layout">
+        <!-- お知らせ と よくある質問 (横に2列コンテナ型) -->
+        <div class="twin-grid">
+            <!-- お知らせ -->
             <section class="news">
                 <h2 class="news__title">お知らせ</h2>
                 <ul class="news__list">
@@ -103,6 +104,7 @@
                 </ul>
             </section>
 
+            <!-- よくある質問 -->
             <section class="faq">
                 <h2 class="faq__title">よくある質問</h2>
                 <div class="faq__container">
@@ -122,44 +124,56 @@
             </section>
         </div>
 
-        <!-- ご予約・お問い合わせフォーム -->
-        <section id="contact" class="reservation">
-            <h2 class="reservation__title">ご予約・お問い合わせ</h2>
-            <form class="reservation__form">
-                <div class="reservation__group">
-                    <label for="name" class="reservation__label">お名前</label>
-                    <input type="text" id="name" class="reservation__input">
+        <!-- お問い合わせ (Form Section) -->
+        <section id="contact" class="contact-form">
+            <h2 class="contact-form__title">お問い合わせ</h2>
+            <form class="contact-form__form">
+                <div class="contact-form__group">
+                    <label for="name" class="contact-form__label">お名前</label>
+                    <input type="text" id="name" class="contact-form__input">
                 </div>
-                <div class="reservation__group">
-                    <label for="email" class="reservation__label">メールアドレス</label>
-                    <input type="email" id="email" class="reservation__input">
+                <div class="contact-form__group">
+                    <label for="email" class="contact-form__label">メールアドレス</label>
+                    <input type="email" id="email" class="contact-form__input">
                 </div>
-                <div class="reservation__group">
-                    <label for="type" class="reservation__label">ご用件</label>
-                    <select id="type" class="reservation__select">
+                <div class="contact-form__group">
+                    <label for="type" class="contact-form__label">選ぶ欄</label>
+                    <select id="type" class="contact-form__select">
                         <option value="reserve">パンの取り置き</option>
                         <option value="class">パン教室</option>
                         <option value="other">その他</option>
                     </select>
                 </div>
-                <div class="reservation__group">
-                    <label for="message" class="reservation__label">メッセージ</label>
-                    <textarea id="message" class="reservation__textarea"></textarea>
+                <div class="contact-form__group">
+                    <label for="message" class="contact-form__label">メッセージ</label>
+                    <textarea id="message" class="contact-form__textarea"></textarea>
                 </div>
-                <button type="submit" class="reservation__submit-btn">送信する</button>
+                <button type="submit" class="contact-form__submit-btn">送信する</button>
             </form>
         </section>
     </main>
 
-    <!-- フッター -->
+    <!-- フッター (3列構成 + いちばん下に中央コピーライト) -->
     <footer class="footer">
-        <div class="footer__content">
-            <p class="footer__name">ひだまりパン</p>
-            <p class="footer__address">東京都ひだまり市1-2-3</p>
-            <p class="footer__station">最寄り駅 ひだまり駅 東口から徒歩2分</p>
-            <p class="footer__hours">営業時間 7:00～18:00 (月曜定休)</p>
+        <div class="footer__inner">
+            <div class="footer__block">
+                <p class="footer__brand">ひだまりパン</p>
+            </div>
+            <div class="footer__block">
+                <p class="footer__text">住所：東京都ひだまり市1-2-3</p>
+                <p class="footer__text">最寄り駅：ひだまり駅 東口から徒歩2分</p>
+                <p class="footer__text">営業時間・定休日：7:00〜18:00 (月曜定休)</p>
+            </div>
+            <div class="footer__block">
+                <ul class="footer__links">
+                    <li><a href="index.html" class="footer__link">トップ</a></li>
+                    <li><a href="about.html" class="footer__link">お店について</a></li>
+                </ul>
+            </div>
         </div>
-        <p class="footer__copyright">&copy; 2026 ひだまりパン</p>
+        <div class="footer__bottom">
+            <p class="footer__copyright">&copy; 2026 ひだまりパン</p>
+        </div>
     </footer>
 
 </body>
