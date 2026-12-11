@@ -1,15 +1,17 @@
-/* Custom CSS Variables Mappings */
+@charset "UTF-8";
+
+/* ==========================================================================
+   CSS VARIABLES & BASE SETTINGS
+   ========================================================================== */
 :root {
     --main: #8b5a2b;
     --accent: #f2b544;
     --bg: #fff8ef;
     --white: #ffffff;
-    --black: #333333;
-    --gray: #cccccc;
-    --light-gray: #f9f9f9;
+    --grey: #cccccc;
+    --dark: #333333;
 }
 
-/* Base Configuration Rules Reset */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -17,307 +19,312 @@
 }
 
 html {
-    scroll-padding-top: 100px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
-    font-family: sans-serif;
     background-color: var(--bg);
-    color: var(--black);
+    color: var(--dark);
+    font-family: sans-serif;
     line-height: 1.6;
 }
 
-/* --- ヘッダー：左にロゴ、右にナビゲーション項目を横並びに固定 --- */
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
 .header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--grey);
+    left: 0;
     position: fixed;
     top: 0;
-    left: 0;
     width: 100%;
-    background-color: var(--white);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    z-index: 100;
+    z-index: 1000;
 }
 
 .header__inner {
-    display: flex;
-    justify-content: space-between;
-    /* これでロゴとナビが左右の両端に分かれます */
     align-items: center;
-    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     margin: 0 auto;
+    max-width: 1100px;
     padding: 15px 20px;
 }
 
 .header__logo {
+    color: var(--main);
     font-size: 24px;
-    font-weight: bold;
-    color: var(--main);
 }
 
-.header__nav-list {
-    display: flex;
-    /* リストを縦から横一列の並びに変更 */
+.header__list {
     align-items: center;
+    display: flex;
+    flex-wrap: wrap;
     list-style: none;
-    gap: 24px;
 }
 
-.header__nav-link {
+.header__item {
+    margin-left: 20px;
+}
+
+.header__link {
+    color: var(--dark);
     text-decoration: none;
-    color: var(--black);
+}
+
+.header__link--current {
+    color: var(--accent);
     font-weight: bold;
-    padding-bottom: 4px;
 }
 
-.header__nav-link--current {
-    color: var(--main);
-    border-bottom: 2px solid var(--main);
-}
-
-.header__nav-btn {
-    text-decoration: none;
-    background-color: #4a4a4a;
-    /* 上に固定/最後の1つだけボタンの形 */
-    color: var(--white);
-    padding: 8px 20px;
+.header__button {
+    background-color: var(--main);
     border-radius: 20px;
-    font-weight: bold;
+    color: var(--white);
+    display: inline-block;
+    padding: 8px 20px;
+    text-decoration: none;
 }
 
-/* Main Spacing content wrapper block */
-.main-content {
-    max-width: 1200px;
-    margin: 90px auto 0 auto;
-    padding: 20px;
-}
-
-/* --- メインビジュアル：2列レイアウト（左に文字・右に色の四角） --- */
+/* ==========================================================================
+   HERO / MAIN VISUAL
+   ========================================================================== */
 .hero {
-    background-color: #f0e6df;
-    padding: 50px 40px;
-    border-radius: 8px;
-    margin-bottom: 40px;
+    margin-top: 80px;
+    padding: 60px 20px;
 }
 
 .hero__inner {
-    display: flex;
-    /* 横並び配置 */
-    justify-content: space-between;
     align-items: center;
-    gap: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    max-width: 1100px;
 }
 
-.hero__lead {
+.hero__content {
     flex: 1;
     min-width: 300px;
-    /* 左側に文字 */
+    padding-right: 20px;
 }
 
 .hero__title {
-    font-size: 36px;
     color: var(--main);
-    margin-bottom: 15px;
+    font-size: 32px;
+    margin-bottom: 20px;
 }
 
 .hero__text {
-    margin-bottom: 25px;
-    font-size: 16px;
+    margin-bottom: 30px;
 }
 
-.hero__btn {
-    display: inline-block;
-    text-decoration: none;
+.hero__button {
     background-color: var(--accent);
-    color: var(--black);
-    padding: 12px 28px;
     border-radius: 4px;
+    color: var(--dark);
+    display: inline-block;
     font-weight: bold;
+    padding: 12px 30px;
+    text-decoration: none;
 }
 
 .hero__image-box {
-    width: 360px;
-    height: 240px;
-    background-color: #7b838a;
-    /* 右側に指定色の四角（画像は不使用） */
-    border-radius: 4px;
-    flex-shrink: 0;
+    background-color: var(--grey);
+    border-radius: 8px;
+    flex: 1;
+    height: 350px;
+    min-width: 300px;
 }
 
-/* セクションの見出し */
-.section-heading {
-    margin-bottom: 25px;
-    border-bottom: 2px solid var(--main);
-    padding-bottom: 10px;
-}
-
-.section-heading__title {
-    color: var(--main);
-    font-size: 28px;
-}
-
-/* --- 人気のパン：3列横並びカード型レイアウト --- */
+/* ==========================================================================
+   POPULAR CARDS SECTION
+   ========================================================================== */
 .popular {
-    margin-bottom: 40px;
+    padding: 60px 20px;
 }
 
-.popular__list {
+.popular__inner {
+    margin: 0 auto;
+    max-width: 1100px;
+}
+
+.popular__title {
+    border-left: 5px solid var(--main);
+    margin-bottom: 30px;
+    padding-left: 10px;
+}
+
+.popular__grid {
     display: flex;
-    /* 横一列に並べる設定 */
+    flex-wrap: wrap;
     gap: 20px;
 }
 
-.popular__card {
-    position: relative;
-    flex: 1;
+.card {
     background-color: var(--white);
-    padding: 20px;
+    border: 1px solid var(--grey);
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 280px;
+    padding: 20px;
+    position: relative;
 }
 
-.popular__card--accent-border {
-    border: 2px solid var(--accent);
-}
-
-.popular__badge {
-    position: absolute;
-    top: 0;
-    left: 0;
-    /* バッジはカードの左上端に固定 */
+.card__badge {
     background-color: var(--accent);
-    color: var(--black);
-    padding: 4px 12px;
+    color: var(--dark);
     font-size: 12px;
     font-weight: bold;
-    border-bottom-right-radius: 4px;
-    border-top-left-radius: 6px;
+    left: 10px;
+    padding: 4px 10px;
+    position: absolute;
+    top: 10px;
+    border-radius: 2px;
 }
 
-.popular__image-placeholder {
-    width: 100%;
-    height: 160px;
-    background-color: var(--gray);
-    margin-top: 10px;
+.card__image {
+    background-color: var(--grey);
+    height: 180px;
     margin-bottom: 15px;
     border-radius: 4px;
 }
 
-.popular__card-title {
+.card__name {
     font-size: 18px;
-    color: var(--black);
+    margin-bottom: 10px;
 }
 
-/* --- お客様の声：3列構成（だれの声かは右下に配置） --- */
+.card__price {
+    color: var(--main);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   REVIEWS (CUSTOMER VOICES)
+   ========================================================================== */
 .reviews {
+    background-color: var(--white);
+    padding: 60px 20px;
+}
+
+.reviews__inner {
+    margin: 0 auto;
+    max-width: 1100px;
+}
+
+.reviews__title {
+    text-align: center;
     margin-bottom: 40px;
 }
 
-.reviews__list {
+.reviews__grid {
     display: flex;
-    /* 横並び配置 */
+    flex-wrap: wrap;
     gap: 20px;
 }
 
-.reviews__card {
-    flex: 1;
-    background-color: var(--white);
-    padding: 25px 20px;
+.review-item {
+    background-color: var(--bg);
     border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border: 1px solid var(--gray);
-}
-
-.reviews__text {
-    margin-bottom: 20px;
-    font-size: 15px;
-}
-
-.reviews__author {
-    text-align: right;
-    /* だれの声かは右下表示 */
-    color: #666666;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-/* --- お知らせ & よくある質問：左右の2列型レイアウト構成 --- */
-.twin-grid {
-    display: flex;
-    /* 横に2列並べる設定 */
-    gap: 30px;
-    margin-bottom: 40px;
-}
-
-.news,
-.faq {
     flex: 1;
+    min-width: 280px;
+    padding: 20px;
 }
 
-.news__title,
-.faq__title {
-    margin-bottom: 20px;
+.review-item__author {
     color: var(--main);
-    border-bottom: 1px solid var(--main);
-    padding-bottom: 5px;
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: right;
+}
+
+/* ==========================================================================
+   NEWS & FAQ SECTION
+   ========================================================================== */
+.info-section {
+    padding: 60px 20px;
+}
+
+.info-section__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin: 0 auto;
+    max-width: 1100px;
+}
+
+.news {
+    flex: 1;
+    min-width: 300px;
+}
+
+.news__title {
+    margin-bottom: 20px;
 }
 
 .news__list {
     list-style: none;
-    background-color: var(--white);
-    border-radius: 8px;
-    padding: 10px 20px;
 }
 
 .news__item {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--light-gray);
-    display: flex;
-    gap: 15px;
+    border-bottom: 1px dashed var(--grey);
+    padding: 12px 0;
 }
 
 .news__date {
     color: var(--main);
     font-weight: bold;
-    min-width: 95px;
+    margin-right: 15px;
+}
+
+.faq {
+    flex: 1;
+    min-width: 300px;
+}
+
+.faq__title {
+    margin-bottom: 20px;
 }
 
 .faq__item {
     background-color: var(--white);
-    margin-bottom: 10px;
+    border: 1px solid var(--grey);
     border-radius: 4px;
-    padding: 15px;
+    margin-bottom: 12px;
+    padding: 12px;
 }
 
 .faq__question {
-    font-weight: bold;
     cursor: pointer;
+    font-weight: bold;
 }
 
 .faq__answer {
-    padding-top: 10px;
     margin-top: 10px;
-    border-top: 1px solid var(--light-gray);
+    padding-left: 10px;
+    border-top: 1px solid var(--bg);
+    padding-top: 10px;
 }
 
-/* お問い合わせフォーム */
-.contact-form {
+/* ==========================================================================
+   CONTACT FORM
+   ========================================================================== */
+.contact {
     background-color: var(--white);
-    padding: 40px;
-    border-radius: 8px;
-    margin-bottom: 40px;
+    padding: 60px 20px;
 }
 
-.contact-form__title {
-    text-align: center;
-    margin-bottom: 25px;
-    color: var(--main);
-}
-
-.contact-form__form {
-    max-width: 600px;
+.contact__inner {
     margin: 0 auto;
+    max-width: 600px;
+}
+
+.contact__title {
+    margin-bottom: 30px;
+    text-align: center;
 }
 
 .contact-form__group {
@@ -327,17 +334,17 @@ body {
 .contact-form__label {
     display: block;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
 }
 
 .contact-form__input,
 .contact-form__select,
 .contact-form__textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--gray);
+    border: 1px solid var(--grey);
     border-radius: 4px;
-    background-color: var(--bg);
+    font-size: 16px;
+    padding: 10px;
+    width: 100%;
 }
 
 .contact-form__textarea {
@@ -345,88 +352,181 @@ body {
     resize: vertical;
 }
 
-.contact-form__submit-btn {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    background-color: var(--main);
-    color: var(--white);
-    border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+.contact-form__actions {
+    text-align: center;
 }
 
-/* --- フッター：3列構成＋一番下に中央コピーライト --- */
+.contact-form__button {
+    background-color: var(--main);
+    border: none;
+    border-radius: 4px;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 40px;
+}
+
+/* ==========================================================================
+   ABOUT HERO & TABLES (pricing/access)
+   ========================================================================== */
+.about-hero {
+    margin-top: 80px;
+    padding: 60px 20px;
+    background-color: var(--white);
+    text-align: center;
+}
+
+.about-hero__inner {
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.about-hero__title {
+    margin-bottom: 20px;
+}
+
+.pricing,
+.access {
+    padding: 60px 20px;
+}
+
+.pricing__inner,
+.access__inner {
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.pricing__title,
+.access__title {
+    margin-bottom: 20px;
+}
+
+.pricing-table,
+.access-table {
+    background-color: var(--white);
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.pricing-table__row,
+.access-table__row {
+    border-bottom: 1px solid var(--grey);
+}
+
+.pricing-table__item,
+.pricing-table__price,
+.access-table__label,
+.access-table__value {
+    padding: 15px;
+}
+
+.pricing-table__price {
+    text-align: right;
+    font-weight: bold;
+}
+
+.access-table__label {
+    font-weight: bold;
+    width: 30%;
+}
+
+/* ==========================================================================
+   STAFF CARDS
+   ========================================================================== */
+.staff {
+    background-color: var(--white);
+    padding: 60px 20px;
+}
+
+.staff__inner {
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.staff__title {
+    margin-bottom: 30px;
+}
+
+.staff__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.staff-card {
+    align-items: center;
+    background-color: var(--bg);
+    border-radius: 8px;
+    display: flex;
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+}
+
+.staff-card__avatar {
+    background-color: var(--main);
+    border-radius: 50%;
+    height: 80px;
+    margin-right: 20px;
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.staff-card__name {
+    font-size: 18px;
+}
+
+.staff-card__role {
+    color: var(--main);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
 .footer {
     background-color: var(--main);
     color: var(--white);
-    padding: 40px 20px 20px 20px;
+    padding: 40px 20px 20px;
 }
 
 .footer__inner {
-    max-width: 1200px;
     margin: 0 auto;
+    max-width: 1100px;
+}
+
+.footer__grid {
     display: flex;
-    /* フッター内を3列に横並び */
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 30px;
-    padding-bottom: 25px;
+    justify-content: space-between;
+    margin-bottom: 30px;
 }
 
 .footer__block {
     flex: 1;
+    min-width: 250px;
 }
 
 .footer__brand {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: bold;
-}
-
-.footer__text {
-    margin-bottom: 5px;
-    font-size: 14px;
 }
 
 .footer__links {
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
 }
 
 .footer__link {
     color: var(--white);
     text-decoration: none;
-    font-size: 14px;
 }
 
-.footer__bottom {
-    text-align: center;
+.footer__copyright {
     border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 15px;
-    font-size: 12px;
-}
-
-/* --- 画面幅が狭いモバイル用のレスポンシブ縦並び設定 --- */
-@media (max-width: 850px) {
-    .header__inner {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .hero__inner,
-    .popular__list,
-    .reviews__list,
-    .twin-grid,
-    .footer__inner {
-        flex-direction: column;
-        /* 狭い画面では自動で縦にきれいに並ぶ */
-        gap: 20px;
-    }
-
-    .hero__image-box {
-        width: 100%;
-    }
+    font-size: 14px;
+    padding-top: 20px;
+    text-align: center;
 }

@@ -8,120 +8,127 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="page-about">
+<body class="body">
 
     <!-- ヘッダー -->
     <header class="header">
         <div class="header__inner">
-            <div class="header__logo">ひだまりパン</div>
+            <h1 class="header__logo">ひだまりパン</h1>
             <nav class="header__nav">
-                <ul class="header__nav-list">
-                    <li class="header__nav-item"><a href="index.html" class="header__nav-link">トップ</a></li>
-                    <li class="header__nav-item"><a href="about.html"
-                            class="header__nav-link header__nav-link--current">お店について</a></li>
-                    <li class="header__nav-item"><a href="index.html#contact" class="header__nav-btn">ご予約</a></li>
+                <ul class="header__list">
+                    <li class="header__item"><a class="header__link" href="index.html">トップ</a></li>
+                    <li class="header__item"><a class="header__link" href="index.html#popular">人気のパン</a></li>
+                    <li class="header__item"><a class="header__link header__link--current" href="about.html">お店について</a>
+                    </li>
+                    <li class="header__item"><a class="header__button" href="index.html#contact">ご予約</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main class="main-content">
-        <!-- お店について -->
-        <section class="about-section">
-            <h2 class="about-section__title">お店について</h2>
-            <p class="about-section__text">ひだまりパンは、2019年に開いた小さなパン屋です。国産の小麦と、自家製の酵母を使っています。</p>
-        </section>
+    <!-- お店について紹介帯 -->
+    <section class="about-hero">
+        <div class="about-hero__inner">
+            <h2 class="about-hero__title">お店について</h2>
+            <p class="about-hero__text">ひだまりパンは、2019年に開いた小さなパン屋です。国産の小麦と、自家製の酵母を使っています。</p>
+        </div>
+    </section>
 
-        <!-- 料金の表 (値段は右寄せ) -->
-        <section class="pricing">
-            <h2 class="pricing__title">料金</h2>
-            <table class="pricing__table">
-                <tbody class="pricing__tbody">
-                    <tr class="pricing__row">
-                        <td class="pricing__cell pricing__cell--left">体験レッスン（1回）</td>
-                        <td class="pricing__cell pricing__cell--right">¥2,000</td>
-                    </tr>
-                    <tr class="pricing__row">
-                        <td class="pricing__cell pricing__cell--left">ベーシック（4回）</td>
-                        <td class="pricing__cell pricing__cell--right">¥7,200</td>
-                    </tr>
-                    <tr class="pricing__row">
-                        <td class="pricing__cell pricing__cell--left">親子レッスン（1回）</td>
-                        <td class="pricing__cell pricing__cell--right">¥3,000</td>
-                    </tr>
-                </tbody>
+    <!-- パン教室の料金 -->
+    <section class="pricing">
+        <div class="pricing__inner">
+            <h2 class="pricing__title">パン教室の料金</h2>
+            <table class="pricing-table">
+                <tr class="pricing-table__row">
+                    <td class="pricing-table__item">体験レッスン（1回）</td>
+                    <td class="pricing-table__price">¥2,000</td>
+                </tr>
+                <tr class="pricing-table__row">
+                    <td class="pricing-table__item">ベーシック（4回）</td>
+                    <td class="pricing-table__price">¥7,200</td>
+                </tr>
+                <tr class="pricing-table__row">
+                    <td class="pricing-table__item">親子レッスン（1回）</td>
+                    <td class="pricing-table__price">¥3,000</td>
+                </tr>
+                <tr class="pricing-table__row">
+                    <td class="pricing-table__item">マンスリー（月4回）</td>
+                    <td class="pricing-table__price">¥6,800</td>
+                </tr>
             </table>
-        </section>
+        </div>
+    </section>
 
-        <!-- スタッフ (2列: 左に丸、右にテキスト) -->
-        <section class="staff">
+    <!-- スタッフ紹介 -->
+    <section class="staff">
+        <div class="staff__inner">
             <h2 class="staff__title">スタッフ</h2>
-            <div class="staff__list">
-                <div class="staff__card">
-                    <div class="staff__circle-avatar"></div>
-                    <div class="staff__meta">
-                        <h3 class="staff__name">小川 ひなた</h3>
-                        <p class="staff__role">役割：店主・パン職人</p>
-                        <p class="staff__comment">ひとこと：パン屋で10年修業して、このお店を開きました。</p>
+            <div class="staff__grid">
+                <div class="staff-card">
+                    <div class="staff-card__avatar"></div>
+                    <div class="staff-card__content">
+                        <h3 class="staff-card__name">小川 ひなた</h3>
+                        <p class="staff-card__role">店主・パン職人</p>
+                        <p class="staff-card__text">パン屋で10年修業して、このお店を開きました。</p>
                     </div>
                 </div>
-                <div class="staff__card">
-                    <div class="staff__circle-avatar"></div>
-                    <div class="staff__meta">
-                        <h3 class="staff__name">石井 そら</h3>
-                        <p class="staff__role">役割：パン教室の先生</p>
-                        <p class="staff__comment">ひとこと：はじめての人にも、わかりやすく教えます。</p>
+                <div class="staff-card">
+                    <div class="staff-card__avatar"></div>
+                    <div class="staff-card__content">
+                        <h3 class="staff-card__name">石井 そら</h3>
+                        <p class="staff-card__role">パン教室の先生</p>
+                        <p class="staff-card__text">はじめての人にも、わかりやすく教えます。</p>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- アクセス (テーブルスタイル) -->
-        <section class="access">
+    <!-- アクセス -->
+    <section class="access">
+        <div class="access__inner">
             <h2 class="access__title">アクセス</h2>
-            <table class="access__table">
-                <tbody class="access__tbody">
-                    <tr class="access__row">
-                        <th class="access__th">住所</th>
-                        <td class="access__td">東京都ひだまり市1-2-3</td>
-                    </tr>
-                    <tr class="access__row">
-                        <th class="access__th">最寄り駅</th>
-                        <td class="access__td">ひだまり駅 東口から徒歩2分</td>
-                    </tr>
-                    <tr class="access__row">
-                        <th class="access__th">営業時間</th>
-                        <td class="access__td">7:00～18:00</td>
-                    </tr>
-                    <tr class="access__row">
-                        <th class="access__th">定休日</th>
-                        <td class="access__td">月曜日</td>
-                    </tr>
-                </tbody>
+            <table class="access-table">
+                <tr class="access-table__row">
+                    <td class="access-table__label">住所</td>
+                    <td class="access-table__value">東京都ひだまり市1-2-3</td>
+                </tr>
+                <tr class="access-table__row">
+                    <td class="access-table__label">最寄り駅</td>
+                    <td class="access-table__value">ひだまり駅 東口から徒歩2分</td>
+                </tr>
+                <tr class="access-table__row">
+                    <td class="access-table__label">営業時間</td>
+                    <td class="access-table__value">7:00〜18:00</td>
+                </tr>
+                <tr class="access-table__row">
+                    <td class="access-table__label">定休日</td>
+                    <td class="access-table__value">月曜日</td>
+                </tr>
             </table>
-        </section>
-    </main>
+        </div>
+    </section>
 
     <!-- フッター -->
     <footer class="footer">
         <div class="footer__inner">
-            <div class="footer__block">
-                <p class="footer__brand">ひだまりパン</p>
+            <div class="footer__grid">
+                <div class="footer__block">
+                    <p class="footer__brand">ひだまりパン</p>
+                </div>
+                <div class="footer__block">
+                    <p class="footer__info">住所：東京都ひだまり市1-2-3</p>
+                    <p class="footer__info">最寄り駅：ひだまり駅 東口から徒歩2分</p>
+                    <p class="footer__info">営業時間：7:00〜18:00・定休日：月曜日</p>
+                </div>
+                <div class="footer__block">
+                    <ul class="footer__links">
+                        <li class="footer__link-item"><a class="footer__link" href="index.html">トップ</a></li>
+                        <li class="footer__link-item"><a class="footer__link" href="about.html">お店について</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="footer__block">
-                <p class="footer__text">住所：東京都ひだまり市1-2-3</p>
-                <p class="footer__text">最寄り駅：ひだまり駅 東口から徒歩2分</p>
-                <p class="footer__text">営業時間・定休日：7:00〜18:00 (月曜定休)</p>
-            </div>
-            <div class="footer__block">
-                <ul class="footer__links">
-                    <li><a href="index.html" class="footer__link">トップ</a></li>
-                    <li><a href="about.html" class="footer__link">お店について</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer__bottom">
-            <p class="footer__copyright">&copy; 2026 ひだまりパン</p>
+            <p class="footer__copyright">© 2026 ひだまりパン</p>
         </div>
     </footer>
 
